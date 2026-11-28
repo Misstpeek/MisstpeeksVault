@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171b24">
+  <title>Vault Administration</title>
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body class="admin-page">
+  <header class="site-header">
+    <a class="brand" href="./index.html"><span class="brand-mark">M.</span><span>MISSTPEEK <small>VAULT</small></span></a>
+    <a class="admin-link" href="./index.html">View public site ↗</a>
+  </header>
+  <main class="admin-main">
+    <section id="login-panel" class="panel narrow">
+      <p class="eyebrow">PRIVATE AREA</p><h1>Administration</h1>
+      <p class="muted">Sign in with your administrator account.</p>
+      <form id="login-form" class="form-stack">
+        <label>Email<input id="email" type="email" autocomplete="username" required></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+        <button class="button" type="submit">Sign in</button>
+        <p id="login-message" class="form-message" role="status"></p>
+      </form>
+    </section>
+
+    <section id="dashboard" class="panel hidden">
+      <div class="section-heading"><div><p class="eyebrow">VAULT MANAGEMENT</p><h1>Your catalogue</h1></div><button id="sign-out" class="button secondary">Sign out</button></div>
+      <div class="admin-columns">
+        <form id="album-form" class="form-stack">
+          <h2>Create an album</h2>
+          <label>Album title<input id="album-title" maxlength="160" required></label>
+          <label>Description<textarea id="album-description" rows="4"></textarea></label>
+          <label>Release date<input id="release-date" type="date"></label>
+          <label>Release type
+            <select id="release-type">
+              <option>Original Works</option><option>Soundtracks</option><option>Arrangements</option><option>Symphonic Works</option><option>Collections</option>
+            </select>
+          </label>
+          <label>Album artwork<input id="artwork" type="file" accept="image/*"></label>
+          <label>Audio files <span class="muted">(select multiple files; arrange later)</span><input id="audio-files" type="file" multiple accept="audio/*,.mp3,.wav,.flac,.m4a,.aac,.ogg,.opus,.aiff,.aif"></label>
+          <p class="muted small">New releases are saved as drafts. You can publish them after checking the tracklist.</p>
+          <button class="button" type="submit">Create draft album</button>
+          <p id="upload-message" class="form-message" role="status"></p>
+        </form>
+        <section>
+          <h2>Existing releases</h2>
+          <div id="admin-albums" class="admin-albums"><p class="muted">Loading…</p></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./assets/js/admin.js"></script>
+</body>
+</html>
