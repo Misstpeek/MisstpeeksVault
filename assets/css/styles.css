@@ -212,3 +212,105 @@
 @media(max-width:1120px){.right-rail{display:none}.app-main{margin-right:0}.bottom-player{right:0}.quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:850px){.library-sidebar{width:205px}.app-main{margin-left:205px}.bottom-player{left:205px;grid-template-columns:minmax(120px,1fr) minmax(190px,1.4fr)}.player-extras{display:none}.library-content{padding-left:22px;padding-right:22px}.app-topbar{padding:0 22px}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.library-sidebar{display:none}.app-main{margin:0}.app-topbar{height:60px;padding:0 14px;gap:10px}.mobile-brand{display:flex;align-items:center;gap:7px;font-size:10px;letter-spacing:.13em}.mobile-brand .vault-logo-mark{width:30px;height:30px;font-size:19px}.app-search{width:100%;height:36px}.app-search kbd,.topbar-caption{display:none}.topbar-right{gap:0}.library-content{padding:14px 15px 112px}.welcome-strip{padding-top:6px}.welcome-strip h1{font-size:25px}.welcome-copy{font-size:10px}.featured-banner{height:190px}.featured-copy{left:19px;right:15px}.featured-description{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.featured-corner{display:none}.quick-grid{grid-template-columns:1fr 1fr;gap:7px}.quick-card{height:59px;padding:5px;gap:7px}.quick-art{width:43px;height:43px}.quick-copy h3{font-size:9px}.section-heading h2{font-size:17px}.section-tools{gap:6px}.sort-select span{display:none}.sort-select select{max-width:95px}.album-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 10px}.album-copy h3{font-size:10px}.album-copy p{font-size:9px}.album-card-actions{opacity:1}.card-star,.card-play{width:23px;height:23px}.about-strip{padding:18px 0;gap:12px}.about-strip p:last-child{font-size:10px}.about-monogram{width:38px;height:38px}.site-footer{font-size:7px}.bottom-player{left:0;right:0;min-height:70px;padding:8px 10px;grid-template-columns:minmax(100px,1fr) minmax(135px,1.3fr);gap:8px;border-radius:0}.player-art{width:42px;height:42px}.player-track-copy strong{font-size:10px}.player-track-copy span{font-size:9px}.player-star{display:none}.player-buttons{gap:5px}.player-side-button{width:21px}.player-main-button{width:31px;height:31px}.player-progress{gap:4px;font-size:8px}.modal-hero{grid-template-columns:110px minmax(0,1fr);gap:14px;padding:18px 0}.album-modal{padding:8px}.album-modal-panel{padding:16px 15px 22px;max-height:94vh}.modal-copy h2{font-size:21px}.modal-copy>p:not(.overline){font-size:10px}.modal-actions{gap:5px;margin-top:8px}.button-primary,.button-quiet{font-size:9px;padding:8px 9px}.modal-star{width:30px;height:30px}.modal-track{grid-template-columns:25px minmax(0,1fr) 30px;padding:5px 3px}.modal-track-copy strong{font-size:10px}}
+
+
+/* Minimal Nintendo Music-inspired visual pass */
+:root{
+  color-scheme:dark;
+  --bg:#111111;
+  --bg-soft:#191919;
+  --surface:#202020;
+  --surface-2:#292929;
+  --line:#343434;
+  --text:#f4f4f4;
+  --muted:#a3a3a3;
+  --muted-2:#777777;
+  --accent:#e60012;
+  --accent-2:#ff3341;
+  --white:#ffffff;
+  --radius:8px;
+  --font:'DM Sans',Arial,sans-serif;
+  --display:'DM Sans',Arial,sans-serif;
+}
+html,body{background:var(--bg);font-family:var(--font)}
+body{font-size:14px}
+.overline{color:var(--muted);letter-spacing:.12em;font-size:10px}
+/* Keep the M identity, remove ornamental styling */
+.vault-logo-mark,.brand-symbol{border:0;border-radius:0;color:#fff;background:transparent;font-family:Georgia,serif;font-style:italic}
+.vault-logo,.brand,.brand-wordmark{letter-spacing:normal}
+.library-sidebar{background:#1c1c1c;border-right:1px solid #303030;box-shadow:none}
+.sidebar-rule{background:#383838}
+.side-nav-item{border-radius:6px;color:#b7b7b7}
+.side-nav-item:hover,.side-nav-item.is-active{background:#303030;color:#fff}
+.side-icon{color:inherit}
+.sidebar-album:hover,.sidebar-album.is-active{background:#303030}
+.app-main{background:#111}
+.app-topbar{background:#111;border-bottom:1px solid #292929;backdrop-filter:none}
+.app-search{background:#242424;border:1px solid #303030;border-radius:6px;box-shadow:none}
+.app-search:focus-within{border-color:#666}
+.app-search input{color:#f4f4f4}
+.topbar-caption{color:#888}
+.studio-shortcut{color:#aaa}
+.welcome-strip{background:transparent;border:0;border-radius:0;box-shadow:none;padding-top:30px;padding-bottom:18px}
+.welcome-strip h1{font-family:var(--display);font-weight:700;letter-spacing:-.035em}
+.welcome-count{border:0;background:transparent}
+.featured-banner,.featured-section{background:#242424!important;border:0;border-radius:8px;box-shadow:none;isolation:isolate}
+.featured-overlay,.featured-shade{background:linear-gradient(90deg,rgba(0,0,0,.76),rgba(0,0,0,.08))!important}
+.featured-art{box-shadow:none;border-radius:4px;background:#303030}
+.featured-copy h2,.featured-content h2{font-family:var(--display);letter-spacing:-.035em}
+.featured-actions .button-light{background:#f2f2f2;color:#111;border-radius:5px}
+.featured-play,.album-card-play{background:var(--accent);color:#fff;box-shadow:none;border-radius:50%}
+.quick-section,.recent-section,.catalogue-section{padding-top:34px}
+.section-heading h2,.section-topline h2{font-family:var(--display);letter-spacing:-.025em}
+.quick-grid{gap:10px}
+.quick-card{background:#242424;border:1px solid transparent;border-radius:6px;box-shadow:none}
+.quick-card:hover{background:#2c2c2c;border-color:#444;transform:none}
+.quick-art,.album-cover-wrap{border-radius:4px;background:#292929;box-shadow:none}
+.album-grid{gap:26px 18px}
+.album-card{animation:none}
+.album-card:hover .album-cover{transform:none}
+.album-card-overlay{background:rgba(0,0,0,.32)}
+.album-card h3{font-weight:600}
+.filter-chip{border-radius:5px;background:#242424;border-color:#242424;color:#c4c4c4}
+.filter-chip:hover{border-color:#555;background:#2c2c2c}
+.filter-chip.is-selected{background:#343434;border-color:#777;color:#fff}
+.view-switch{border-radius:5px;background:#202020}
+.view-button{border-radius:4px}
+.view-button.is-selected{background:#3a3a3a;color:#fff}
+.album-detail,.detail-layout{background:transparent}
+.detail-layout{border:0;border-radius:0;padding:20px 0;gap:32px}
+.detail-art,.detail-art-wrap{border-radius:5px;box-shadow:none}
+.detail-info h2{font-family:var(--display);letter-spacing:-.035em}
+.detail-track{border-radius:4px;border-bottom:1px solid #292929}
+.detail-track:hover{background:#222}
+.track-play:hover{background:#333;color:#fff}
+.album-modal{background:rgba(0,0,0,.72);backdrop-filter:none}
+.album-modal-panel{background:#1c1c1c;border:1px solid #333;border-radius:8px;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.modal-track:hover{background:#292929}
+.bottom-player,.player{background:#252525;border-top:1px solid #3a3a3a;box-shadow:none;backdrop-filter:none}
+.player-main-button{background:#f4f4f4;color:#111}
+.player-progress input{accent-color:var(--accent)}
+.player-side-button:hover,.player-close:hover{color:#fff}
+.player-art{border-radius:4px}
+/* Admin: same neutral surfaces, restrained red for primary actions */
+.admin-page{background:#111!important}
+.admin-topbar{background:#171717;border-bottom:1px solid #303030;backdrop-filter:none}
+.admin-shell{padding-top:42px}
+.login-layout,.login-card,.studio-panel,.admin-release{background:#1c1c1c;border:1px solid #333;border-radius:8px;box-shadow:none}
+.login-art{background:#222!important}
+.login-art:before,.login-art:after{display:none}
+.login-art-mark{color:rgba(255,255,255,.07)}
+.login-art h1 span{color:#fff}
+.studio-tab.is-active{color:#fff;border-color:var(--accent)}
+.button-primary{background:var(--accent);color:#fff;border-radius:5px}
+.button-primary:hover{background:#c90010}
+.button-quiet,.public-link{border-radius:5px}
+input,textarea,select,.file-drop{background:#252525!important;border-color:#3b3b3b!important;color:#f4f4f4}
+input:focus,textarea:focus,select:focus{outline:1px solid #777}
+.file-drop{border-radius:6px}
+.admin-track-row:hover{background:#272727}
+.admin-track-edit{color:#ddd}
+/* Remove decorative glows and animated entrance effects */
+*{text-shadow:none!important}
+.loading-dot{background:#aaa;box-shadow:none}
+@media(max-width:900px){.library-sidebar{background:#1c1c1c}.welcome-strip{padding-top:24px}.featured-banner{border-radius:6px}}
