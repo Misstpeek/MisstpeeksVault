@@ -12,80 +12,110 @@
   <link rel="stylesheet" href="./assets/css/styles.css">
 </head>
 <body class="library-page">
-  <header class="topbar">
-    <a class="brand" href="./index.html" aria-label="Misstpeek's Vault home">
-      <span class="brand-symbol">M</span>
-      <span class="brand-wordmark">MISSTPEEK<span>’S VAULT</span></span>
+  <aside class="library-sidebar">
+    <a class="vault-logo" href="./index.html" aria-label="Misstpeek's Vault home">
+      <span class="vault-logo-mark">M</span>
+      <span class="vault-logo-copy">MISSTPEEK<span>’S VAULT</span></span>
     </a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a class="nav-link is-active" href="#discover">Discover</a>
-      <a class="nav-link" href="#releases">Releases</a>
-      <a class="nav-link" href="#about">About</a>
+    <nav class="side-nav" aria-label="Library">
+      <button class="side-nav-item is-active" type="button" data-page="home"><span class="side-icon">⌂</span>Home</button>
+      <button class="side-nav-item" type="button" data-page="browse"><span class="side-icon">⌕</span>Browse</button>
+      <button class="side-nav-item" type="button" data-page="all"><span class="side-icon">▦</span>All music</button>
+      <button class="side-nav-item" type="button" data-page="favourites"><span class="side-icon">☆</span>Favourites</button>
     </nav>
-    <div class="topbar-actions">
-      <label class="search-box" for="library-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="library-search" type="search" placeholder="Search music" autocomplete="off"><kbd>/</kbd></label>
-      <a class="icon-link admin-shortcut" href="./admin.html" aria-label="Administration" title="Administration">⚙</a>
+    <div class="sidebar-rule"></div>
+    <div class="sidebar-section-head"><span>YOUR LIBRARY</span><span id="sidebar-count">—</span></div>
+    <div id="sidebar-albums" class="sidebar-albums">
+      <p class="sidebar-empty">Your releases will appear here.</p>
     </div>
-  </header>
+    <div class="sidebar-bottom">
+      <a href="./admin.html"><span>⚙</span> Vault Studio</a>
+      <span class="sidebar-footnote">A listening catalogue by Misstpeek</span>
+    </div>
+  </aside>
 
-  <main id="discover" class="page-shell">
-    <section class="welcome-row">
-      <div><p class="overline">THE MUSIC LIBRARY</p><h1>Find your next <span>favourite.</span></h1><p class="welcome-copy">Original music, soundtracks and arrangements by Misstpeek.</p></div>
-      <div class="library-stat"><span id="album-count">—</span><small>RELEASES</small></div>
-    </section>
+  <div class="app-main">
+    <header class="app-topbar">
+      <div class="mobile-brand"><span class="vault-logo-mark">M</span><strong>VAULT</strong></div>
+      <label class="app-search" for="library-search"><span>⌕</span><input id="library-search" type="search" placeholder="Search albums, tracks and collections…" autocomplete="off"><kbd>/</kbd><button id="clear-search" type="button" aria-label="Clear search">×</button></label>
+      <div class="topbar-right"><span class="topbar-caption">THE MUSIC OF MISSTPEEK</span><a class="studio-shortcut" href="./admin.html" aria-label="Open Vault Studio" title="Vault Studio">↗</a></div>
+    </header>
 
-    <section id="featured-section" class="featured-section" aria-label="Featured release">
-      <div class="featured-art" id="featured-art"><span class="art-fallback">M</span></div>
-      <div class="featured-shade"></div>
-      <div class="featured-content">
-        <p class="overline">FEATURED RELEASE</p>
-        <h2 id="featured-title">Welcome to the Vault</h2>
-        <p id="featured-meta" class="featured-meta">A collection of music by Misstpeek</p>
-        <p id="featured-description" class="featured-description">Explore original compositions, orchestral works, arrangements and soundtracks.</p>
-        <button id="featured-play" class="button button-light" type="button"><span aria-hidden="true">▶</span> Listen now</button>
+    <main id="home-view" class="library-content">
+      <section class="welcome-strip">
+        <div><p class="overline">WELCOME TO THE VAULT</p><h1>A place for the music.</h1><p>Original works, soundtracks, arrangements and more.</p></div>
+        <div class="welcome-count"><strong id="album-count">—</strong><span>RELEASES</span></div>
+      </section>
+
+      <section class="featured-banner" id="featured-section" aria-label="Featured release">
+        <div class="featured-art" id="featured-art"><span class="art-fallback">M</span></div>
+        <div class="featured-overlay"></div>
+        <div class="featured-copy">
+          <p class="overline">FEATURED RELEASE</p>
+          <h2 id="featured-title">Welcome to the Vault</h2>
+          <p id="featured-meta" class="featured-meta">A collection of music by Misstpeek</p>
+          <p id="featured-description" class="featured-description">Explore the catalogue.</p>
+          <div class="featured-actions"><button id="featured-open" class="button button-light" type="button">View album <span>↗</span></button><button id="featured-play" class="featured-play" type="button" aria-label="Play featured release">▶</button></div>
+        </div>
+        <span class="featured-corner">MISSTPEEK’S VAULT</span>
+      </section>
+
+      <section class="quick-section">
+        <div class="section-heading compact-heading"><div><p class="overline">PICK UP WHERE YOU LEFT OFF</p><h2>Quick access</h2></div><button class="text-action" type="button" data-page-link="all">View all <span>→</span></button></div>
+        <div id="quick-grid" class="quick-grid"><div class="loading-state">Loading your music…</div></div>
+      </section>
+
+      <section class="recent-section" id="releases">
+        <div class="section-heading"><div><p class="overline">FROM THE CATALOGUE</p><h2 id="collection-heading">Recently added</h2></div><div class="section-tools"><label class="sort-select"><span>Sort</span><select id="sort-select" aria-label="Sort releases"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A–Z</option></select></label><div class="view-switch" role="group" aria-label="View layout"><button class="view-button is-selected" type="button" data-view="grid" aria-label="Grid view">▦</button><button class="view-button" type="button" data-view="list" aria-label="List view">☷</button></div></div></div>
+        <div id="filters" class="filter-row" aria-label="Filter releases"><button class="filter-chip is-selected" type="button" data-filter="All">All</button><button class="filter-chip" type="button" data-filter="Original Works">Original works</button><button class="filter-chip" type="button" data-filter="Soundtracks">Soundtracks</button><button class="filter-chip" type="button" data-filter="Arrangements">Arrangements</button><button class="filter-chip" type="button" data-filter="Symphonic Works">Symphonic</button><button class="filter-chip" type="button" data-filter="Collections">Collections</button></div>
+        <div id="album-grid" class="album-grid" aria-live="polite"><div class="loading-state">Loading the music library…</div></div>
+        <p id="empty-state" class="empty-state hidden">Nothing here yet. Try another search or category.</p>
+      </section>
+      <section class="about-strip" id="about"><div class="about-monogram">M</div><div><p class="overline">ABOUT THIS COLLECTION</p><h2>Made for listening.</h2><p>Misstpeek’s Vault brings together original compositions, orchestral works, arrangements and soundtracks in one place.</p></div></section>
+      <footer class="site-footer"><span>© <span id="year"></span> MISSTPEEK</span><span>THE VAULT · MADE FOR LISTENING</span></footer>
+    </main>
+
+    <main id="browse-view" class="library-content hidden">
+      <div class="page-heading"><p class="overline">EXPLORE THE CATALOGUE</p><h1>Browse music</h1><p>Find a release, revisit a favourite, or discover something new.</p></div>
+      <div class="browse-shortcuts"><button type="button" data-filter-shortcut="All">All releases</button><button type="button" data-filter-shortcut="Original Works">Original works</button><button type="button" data-filter-shortcut="Soundtracks">Soundtracks</button><button type="button" data-filter-shortcut="Arrangements">Arrangements</button><button type="button" data-filter-shortcut="Symphonic Works">Symphonic works</button></div>
+      <div class="section-heading"><div><p class="overline">ALL RELEASES</p><h2>Explore</h2></div></div>
+      <div id="browse-grid" class="album-grid"></div>
+    </main>
+    <main id="favourites-view" class="library-content hidden">
+      <div class="page-heading"><p class="overline">YOUR PERSONAL COLLECTION</p><h1>Favourites</h1><p>Albums you have saved on this device.</p></div>
+      <div id="favourites-grid" class="album-grid"></div>
+      <p id="favourites-empty" class="empty-state">Save an album with the star to find it here.</p>
+    </main>
+  </div>
+
+  <aside class="right-rail">
+    <div class="rail-heading"><span>NOW PLAYING</span><button id="rail-queue-toggle" type="button">QUEUE ↗</button></div>
+    <div class="rail-art" id="rail-art"><span class="art-fallback">M</span></div>
+    <div class="rail-track-info"><p class="overline">CURRENT TRACK</p><h2 id="rail-title">Nothing playing</h2><p id="rail-album">Choose a track to begin</p></div>
+    <div class="rail-controls"><button id="rail-play" type="button" aria-label="Play or pause">▶</button><button id="rail-favourite" type="button" aria-label="Favourite current album">☆</button></div>
+    <div class="rail-divider"></div>
+    <div class="rail-section-title"><h3>Up next</h3><span id="queue-count">0 TRACKS</span></div>
+    <div id="queue-list" class="queue-list"><p class="queue-empty">Your queue will appear here when you play an album.</p></div>
+    <div class="rail-bottom"><span>LISTENING TO</span><strong>MISSTPEEK’S VAULT</strong></div>
+  </aside>
+
+  <section id="album-modal" class="album-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-backdrop" id="modal-backdrop" type="button" aria-label="Close album preview"></button>
+    <div class="album-modal-panel">
+      <div class="modal-topline"><span class="overline">ALBUM PREVIEW</span><button id="close-modal" class="modal-close" type="button" aria-label="Close">×</button></div>
+      <div class="modal-hero">
+        <div id="modal-art" class="modal-art"><span class="art-fallback">M</span></div>
+        <div class="modal-copy"><p id="modal-type" class="overline">RELEASE</p><h2 id="modal-title">Album title</h2><p id="modal-description"></p><p id="modal-meta" class="modal-meta"></p><div class="modal-actions"><button id="modal-play" class="button button-primary" type="button">▶ Play album</button><button id="modal-shuffle" class="button button-quiet" type="button">↝ Shuffle</button><button id="modal-favourite" class="modal-star" type="button" aria-label="Add to favourites">☆</button></div></div>
       </div>
-      <div class="featured-index"><span>01</span><span class="index-line"></span><span>FEATURED</span></div>
-    </section>
+      <div class="modal-track-heading"><div><p class="overline">THE MUSIC</p><h3>Tracklist</h3></div><span id="modal-track-count"></span></div>
+      <div id="modal-tracks" class="modal-tracks"></div>
+    </div>
+  </section>
 
-    <section id="releases" class="catalogue-section">
-      <div class="section-topline">
-        <div><p class="overline">EXPLORE THE COLLECTION</p><h2>All releases</h2></div>
-        <div class="view-switch" role="group" aria-label="View layout"><button class="view-button is-selected" type="button" data-view="grid" aria-label="Grid view">▦</button><button class="view-button" type="button" data-view="list" aria-label="List view">☷</button></div>
-      </div>
-      <div class="filter-row" id="filters" aria-label="Filter releases">
-        <button class="filter-chip is-selected" type="button" data-filter="All">All music</button>
-        <button class="filter-chip" type="button" data-filter="Original Works">Original works</button>
-        <button class="filter-chip" type="button" data-filter="Soundtracks">Soundtracks</button>
-        <button class="filter-chip" type="button" data-filter="Arrangements">Arrangements</button>
-        <button class="filter-chip" type="button" data-filter="Symphonic Works">Symphonic</button>
-        <button class="filter-chip" type="button" data-filter="Collections">Collections</button>
-      </div>
-      <div id="album-grid" class="album-grid" aria-live="polite"><div class="loading-state"><span class="loading-dot"></span> Loading the music library…</div></div>
-      <p id="empty-state" class="empty-state hidden">No releases match your search. Try another title or category.</p>
-    </section>
-
-    <section id="album-detail" class="album-detail hidden" aria-live="polite">
-      <div class="detail-heading"><button id="close-detail" class="back-link" type="button">← Back to releases</button><span class="overline">NOW EXPLORING</span></div>
-      <div class="detail-layout">
-        <div class="detail-art-wrap"><div id="detail-art" class="detail-art"><span class="art-fallback">M</span></div></div>
-        <div class="detail-info"><p id="detail-type" class="overline">RELEASE</p><h2 id="detail-title">Album title</h2><p id="detail-description" class="detail-description"></p><p id="detail-meta" class="detail-meta"></p><div class="detail-actions"><button id="detail-play" class="button button-primary" type="button">▶ Play album</button></div></div>
-      </div>
-      <div class="tracklist-heading"><div><p class="overline">THE MUSIC</p><h3>Tracklist</h3></div><span id="detail-track-count" class="muted-label"></span></div>
-      <div id="detail-tracks" class="detail-tracks"></div>
-    </section>
-
-    <section id="about" class="about-strip">
-      <div class="about-mark">M</div><div><p class="overline">ABOUT THE VAULT</p><h2>A home for the music.</h2><p>Misstpeek’s Vault is the listening catalogue for original compositions, orchestral works, arrangements and soundtracks. New releases and collections will appear here as they are published.</p></div>
-      <a class="about-top" href="#discover">Back to top ↑</a>
-    </section>
-  </main>
-
-  <footer class="site-footer"><span>© <span id="year"></span> MISSTPEEK</span><span>MADE FOR LISTENING.</span></footer>
-
-  <aside id="player" class="player hidden" aria-label="Music player">
-    <div class="player-current"><div id="player-art" class="player-art"><span class="art-fallback">M</span></div><div class="player-track-copy"><strong id="player-title">Nothing playing</strong><span id="player-album">Choose a track to begin</span></div></div>
-    <div class="player-centre"><div class="player-buttons"><button id="previous-track" class="player-side-button" type="button" aria-label="Previous track">|◀</button><button id="play-pause" class="player-main-button" type="button" aria-label="Play or pause">▶</button><button id="next-track" class="player-side-button" type="button" aria-label="Next track">▶|</button></div><div class="player-progress"><span id="current-time">0:00</span><input id="seek" type="range" min="0" max="100" value="0" aria-label="Seek"><span id="total-time">0:00</span></div></div>
-    <div class="player-extras"><span class="now-playing-label">NOW PLAYING</span><button id="player-close" class="player-close" type="button" aria-label="Close player">×</button></div>
+  <aside id="player" class="bottom-player" aria-label="Music player">
+    <div class="player-current"><div id="player-art" class="player-art"><span class="art-fallback">M</span></div><div class="player-track-copy"><strong id="player-title">Nothing playing</strong><span id="player-album">Choose a track to begin</span></div><button id="player-favourite" class="player-star" type="button" aria-label="Favourite album">☆</button></div>
+    <div class="player-centre"><div class="player-buttons"><button id="shuffle-toggle" class="player-side-button" type="button" aria-label="Shuffle">⤨</button><button id="previous-track" class="player-side-button" type="button" aria-label="Previous track">|◀</button><button id="play-pause" class="player-main-button" type="button" aria-label="Play or pause">▶</button><button id="next-track" class="player-side-button" type="button" aria-label="Next track">▶|</button><button id="repeat-toggle" class="player-side-button" type="button" aria-label="Repeat">↻</button></div><div class="player-progress"><span id="current-time">0:00</span><input id="seek" type="range" min="0" max="100" value="0" aria-label="Seek"><span id="total-time">0:00</span></div></div>
+    <div class="player-extras"><button id="player-queue" type="button" aria-label="Show queue">☷</button><span id="player-status">READY</span><label class="volume-control" aria-label="Volume">◖<input id="volume" type="range" min="0" max="1" step="0.01" value="0.85"></label></div>
     <audio id="audio" preload="metadata"></audio>
   </aside>
   <script type="module" src="./assets/js/library.js"></script>
