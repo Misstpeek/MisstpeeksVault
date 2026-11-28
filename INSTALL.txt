@@ -1,44 +1,18 @@
-MISSTPEEK'S VAULT — LISTENING-APP REDESIGN
+MISSTPEEK'S VAULT — NINTENDO MUSIC-INSPIRED LAYOUT
 
-This update follows the layout of the supplied Nintendo Music reference:
-- Persistent left navigation and library shortcuts
-- Search across album titles, descriptions, release types and track names
-- Featured release banner
-- Quick-access release tiles and a browsable album grid
-- Right-side now-playing panel and queue
-- Persistent bottom player with seek, volume, shuffle, repeat, previous and next
-- Click any album artwork or title to open a full album preview with its artwork, description, release information and playable tracklist
-- Album favourites saved locally in the visitor's browser
-- Grid/list views, category filters, sort order and keyboard shortcuts
-- Responsive layout for smaller screens
+This update reshapes the public library into a desktop music application:
+- persistent left navigation and release library
+- central discovery area with featured release, quick access and recent releases
+- persistent right-hand now-playing and queue panel
+- full-width bottom playback bar
+- existing red accent, dark neutral surfaces and album preview behaviour retained
 
-REPLACE THESE FIVE FILES:
-- index.html
-- admin.html
-- assets/css/styles.css
-- assets/js/library.js
-- assets/js/admin.js
+INSTALLATION
+1. Replace the matching files in your existing repository with the files in this archive.
+2. Keep your existing assets/js/supabase.js unchanged.
+3. Do not change your Supabase database, policies, Storage bucket or Cloudflare settings.
+4. Commit and push the changes, then allow Cloudflare Pages to deploy.
+5. Hard-refresh the website (Ctrl+Shift+R).
 
-KEEP THIS FILE UNCHANGED:
-- assets/js/supabase.js (it contains your Supabase URL and publishable key)
-
-KEEP YOUR EXISTING DATABASE:
-The public catalogue continues to use the existing albums and tracks tables, and the private vault-media Storage bucket. Audio and artwork are played through signed URLs. No new database tables or columns are required for this redesign.
-
-ADMIN:
-Vault Studio retains sign-in, draft uploads, publish/unpublish, and track-title editing. Track-title editing requires an authenticated-admin UPDATE policy on public.tracks. Do not disable Row Level Security to make it work.
-
-DEPLOY:
-1. Extract the ZIP.
-2. Copy the five replacement files into the matching locations in your existing repository.
-3. Do not replace supabase.js or your Supabase migrations.
-4. Commit and push to GitHub.
-5. Wait for Cloudflare Pages to finish deploying.
-6. Hard-refresh the site with Ctrl+Shift+R.
-
-NOTES:
-- Favourites are stored in localStorage on each visitor's device; they are not synced between devices or accounts.
-- The search shortcut is / when the search field is not focused.
-- Space toggles playback when focus is not in a text field. Alt+Left and Alt+Right skip tracks.
-- The player and queue require the browser to allow audio playback after a user interaction.
-- Google Fonts (DM Sans and Manrope) are loaded externally with system fallbacks.
+The existing album preview, search, favourites, queue and playback JavaScript are retained.
+The desktop layout adapts to narrower screens; the right-hand panel hides at tablet widths.
