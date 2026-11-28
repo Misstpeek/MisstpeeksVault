@@ -2,8 +2,8 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 // Replace these with your Supabase project's Project URL and publishable key.
 // Never put a service_role or secret key in browser code.
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_PUBLISHABLE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+const SUPABASE_URL = "https://ogaisvyonvfgiwurhzrn.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable__gEnlEVGCUfYGNNbSZp6og_Lr2sWRW0";
 
 export const isConfigured = !SUPABASE_URL.startsWith("YOUR_") &&
   !SUPABASE_PUBLISHABLE_KEY.startsWith("YOUR_");
