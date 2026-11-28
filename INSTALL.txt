@@ -9,10 +9,15 @@ This update reshapes the public library into a desktop music application:
 
 INSTALLATION
 1. Replace the matching files in your existing repository with the files in this archive.
-2. Keep your existing assets/js/supabase.js unchanged.
+2. The archive includes assets/js/supabase.js, restored from your repository history. It contains your existing Supabase project URL and browser-safe publishable key. Do not replace it with a service-role key.
 3. Do not change your Supabase database, policies, Storage bucket or Cloudflare settings.
 4. Commit and push the changes, then allow Cloudflare Pages to deploy.
 5. Hard-refresh the website (Ctrl+Shift+R).
 
 The existing album preview, search, favourites, queue and playback JavaScript are retained.
+
+IMPORTANT
+- assets/js/supabase.js is required by both public and admin modules. It was missing from the uploaded repository snapshot, so it has been restored from the repository Git history.
+- The browser key in that file is a publishable key, not a service-role key. Keep Supabase Row Level Security enabled.
+- If the site still fails after deploying, open browser DevTools (F12) > Console and check the first red error.
 The desktop layout adapts to narrower screens; the right-hand panel hides at tablet widths.
