@@ -1,0 +1,19 @@
+MISSTPEEK'S VAULT — FULL REDESIGN
+
+Replace these five existing files in your current project:
+- index.html
+- admin.html
+- assets/css/styles.css
+- assets/js/library.js
+- assets/js/admin.js
+
+IMPORTANT:
+Keep your existing assets/js/supabase.js. It contains your Supabase project URL and publishable key.
+Keep your existing Supabase SQL schema/migrations and Cloudflare Pages project settings.
+
+The redesign keeps the existing albums/tracks schema and private vault-media bucket.
+Track title editing is included in Vault Studio. The existing Admin UPDATE policy on public.tracks must remain enabled for this feature.
+
+After replacing the files, commit and push to GitHub. Cloudflare Pages should deploy the update from your connected repository. Then hard-refresh the site (Ctrl+Shift+R).
+
+The interface loads Google Fonts (DM Sans and Manrope) from fonts.googleapis.com. If those requests are blocked, it falls back to system fonts.
